@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة الهبوط</title>
+  <style>
+    /* === القواعد العامة === */
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f4f7;
+      color: #222;
+      line-height: 1.6;
+    }
+    h1,h2,h3,p {
+      margin: 0 0 15px 0;
+    }
+    button {cursor: pointer; border: none;}
+    a {text-decoration: none;}
+
+    /* === الهيدر === */
+    header {
+      background: linear-gradient(135deg, #3D1108, #611608);
+      color: #D4AF37;
+      text-align: center;
+      padding: 120px 20px 90px;
+      border-bottom-left-radius: 50% 10%;
+      border-bottom-right-radius: 50% 10%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #ffe066;
+    }
+    header p {
+      font-size: 1.15rem;
+      margin-bottom: 35px;
+      color: #fbe8a6;
+      opacity: 0.95;
+    }
+    .btn {
+      background: #ffe066;
+      color: #611608;
+      padding: 15px 40px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #fbb13c;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* === قسم المميزات === */
+    section.features {
+      text-align: center;
+      padding: 70px 20px;
+    }
+    .features h2 {
+      color: #611608;
+      font-size: 2rem;
+      margin: 40px 0;
+      font-weight: 700;
+    }
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .feature {
+      background: #fff;
+      width: 260px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.25s, border-top 0.25s;
+      border-top: 4px solid transparent;
+      border-radius: 15px;
+    }
+    .feature:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+      border-top: 4px solid #6a0dad;
+    }
+    .feature h3 {
+      color: #6a0dad;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* === النموذج المنبثق === */
+    .modal {
+      display: none;
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #fff8f0;
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #888;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .close:hover {color: #6a0dad;}
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      background: #fff8f0;
+    }
+    button.submitBtn {
+      background: linear-gradient(135deg,#4b0082,#6a0dad);
+      color: white;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    button.submitBtn:hover {
+      background: linear-gradient(135deg,#6a0dad,#ffe066);
+      transform: scale(1.03);
+    }
+    #formMessage {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #16a34a;
+      text-align: center;
+    }
+
+    /* === Responsive === */
+    @media(max-width:768px){
+      .features-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      header {
+        padding: 100px 20px 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>خدمة احترافية ملكية</h1>
+  <p>أقدم لك خدمة احترافية وفخامة عالية تميزك عن الآخرين.</p>
+  <button class="btn" id="openModal">ابدأ الآن</button>
+</header>
+
+<section class="features">
+  <h2>لماذا تختارني؟</h2>
+  <div class="features-grid">
+    <div class="feature">
+      <h3>تصميم ملكي</h3>
+      <p>ألوان وفخامة عالية لإبراز مشروعك بطريقة احترافية ومميزة.</p>
+    </div>
+    <div class="feature">
+      <h3>تسليم سريع</h3>
+      <p>السرعة مع الحفاظ على الجودة والاهتمام بالتفاصيل الدقيقة.</p>
+    </div>
+    <div class="feature">
+      <h3>تواصل مباشر</h3>
+      <p>تواصل سهل وسريع لتلبية احتياجاتك وضمان رضاك الكامل.</p>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="signupModal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <h2 style="color:#6a0dad;">تواصل معي الآن</h2>
+    <form id="signupForm">
+      <input type="text" name="name" placeholder="اسمك الكامل" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      <textarea name="message" placeholder="اكتب رسالتك هنا..." rows="4" required></textarea>
+      <button type="submit" class="submitBtn">إرسال الرسالة</button>
+    </form>
+    <p id="formMessage"></p>
+  </div>
+</div>
+
+<script>
+  // فتح وإغلاق النموذج
+  const modal = document.getElementById('signupModal');
+  document.getElementById('openModal').onclick = () => modal.style.display = 'flex';
+  document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+  window.onclick = e => { if(e.target === modal) modal.style.display = 'none'; };
+
+  // إرسال النموذج
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formMessage').textContent = "🎉 تم إرسال رسالتك بنجاح! سأرد عليك قريبًا.";
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
+  
